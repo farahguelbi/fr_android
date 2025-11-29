@@ -3,6 +3,7 @@ package com.iset.dsi.localeat.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.EdgeToEdge;
@@ -19,10 +20,15 @@ public class SplashActivity extends AppCompatActivity {
 
         Button btnGetStarted = findViewById(R.id.btnGetStarted);
 
+        TextView tvLogin = findViewById(R.id.tvLogin);
+
         btnGetStarted.setOnClickListener(v -> {
-            Intent intent = new Intent(SplashActivity.this, SignUpActivity.class);
+            Intent intent = new Intent(SplashActivity.this, SignupActivity.class);
             startActivity(intent);
             finish();
         });
+
+        tvLogin.setOnClickListener(v ->
+                startActivity(new Intent(SplashActivity.this, LoginActivity.class)));
     }
 }

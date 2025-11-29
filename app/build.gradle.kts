@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application);
     id("com.google.gms.google-services")
+
 }
 
 android {
@@ -42,16 +43,23 @@ dependencies {
     implementation(libs.credentials)
     implementation(libs.credentials.play.services.auth)
     implementation(libs.googleid)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+
+    // Firebase
     implementation("com.google.firebase:firebase-auth:22.1.1")
     implementation("com.google.firebase:firebase-firestore:24.7.1")
+    implementation ("com.google.firebase:firebase-bom:32.3.1")
+    implementation("com.google.firebase:firebase-storage-ktx:20.2.1")
+
+    // Google Maps & Location
     implementation("com.google.android.gms:play-services-maps:18.1.0")
     implementation("com.google.android.gms:play-services-location:21.0.1")
     implementation("com.google.android.libraries.places:places:3.3.0")
-    implementation("com.google.firebase:firebase-bom:33.1.2")
+
+    // UI
     implementation("androidx.recyclerview:recyclerview:1.3.0")
     implementation("androidx.cardview:cardview:1.0.0")
-
 }

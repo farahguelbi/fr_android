@@ -12,6 +12,14 @@
         android:layout_height="wrap_content"
         android:padding="20dp">
 
+        <ImageView
+            android:id="@+id/backBtn"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_back"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
         <TextView
             android:id="@+id/tvWelcome"
             android:layout_width="wrap_content"
@@ -33,10 +41,10 @@
             android:layout_marginTop="5dp"/>
 
         <EditText
-            android:id="@+id/inputUsername"
+            android:id="@+id/inputEmailOrUsername"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:hint="Username"
+            android:hint="Email or Username"
             android:padding="15dp"
             android:layout_marginTop="25dp"
             android:background="@drawable/input_bg"

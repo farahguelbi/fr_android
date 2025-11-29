@@ -2,9 +2,12 @@ package com.iset.dsi.localeat.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.iset.dsi.localeat.R;
 
@@ -17,80 +20,87 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.iset.dsi.localeat.R;
+import com.iset.dsi.localeat.data.FirebaseAuthService;
+import com.iset.dsi.localeat.utils.Validator;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private static final String TAG = "LoginActivity";
-
-    private FirebaseAuth mAuth;
-    private EditText inputUsername, inputPassword;
+    private EditText etEmailOrUsername, etPassword;
     private Button btnLogin;
+    private TextView tvGoSignup, tvForgotPassword;
+    private ImageView ivTogglePassword, backBtn;
+
+    private FirebaseAuthService authService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_login);
+        setContentView(R.layout.activity_login); // ton XML
 
-        // Initialize Firebase Auth
-        mAuth = FirebaseAuth.getInstance();
+        authService = new FirebaseAuthService();
 
-        inputUsername = findViewById(R.id.inputUsername);
-        inputPassword = findViewById(R.id.inputPassword);
+        etEmailOrUsername = findViewById(R.id.inputEmailOrUsername);
+        etPassword = findViewById(R.id.inputPassword);
         btnLogin = findViewById(R.id.btnLogin);
+        backBtn = findViewById(R.id.backBtn);
+        tvGoSignup = findViewById(R.id.tvGoSignup);
+        tvForgotPassword = findViewById(R.id.tvForgotPassword);
+        ivTogglePassword = findViewById(R.id.ivTogglePassword);
 
-        btnLogin.setOnClickListener(v -> {
-            String username = inputUsername.getText().toString().trim();
-            String password = inputPassword.getText().toString().trim();
-
-            if (username.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
-                return;
+        // Toggle password visibility
+        ivTogglePassword.setOnClickListener(v -> {
+            if (etPassword.getInputType() == (InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD)) {
+                etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            } else {
+                etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
             }
-
-            // Ici, appeler ton serveur pour obtenir le custom token
-            fetchCustomTokenFromServer(username, password);
+            etPassword.setSelection(etPassword.getText().length());
         });
-    }
 
-    private void fetchCustomTokenFromServer(String username, String password) {
-        // TODO: Remplacer par un vrai appel réseau vers ton serveur
-        // Simuler un jeton reçu du serveur
-        String customToken = "VOTRE_CUSTOM_TOKEN_DEPUIS_SERVEUR";
+        // Navigate to Signup
+        tvGoSignup.setOnClickListener(v -> startActivity(new Intent(LoginActivity.this, SignupActivity.class)));
 
-        signInWithCustomToken(customToken);
-    }
+        // Login Button
+        btnLogin.setOnClickListener(v -> loginUser());
 
-    private void signInWithCustomToken(String customToken) {
-        mAuth.signInWithCustomToken(customToken)
-                .addOnCompleteListener(this, task -> {
-                    if (task.isSuccessful()) {
-                        Log.d(TAG, "signInWithCustomToken:success");
-                        FirebaseUser user = mAuth.getCurrentUser();
-                        updateUI(user);
-                    } else {
-                        Log.w(TAG, "signInWithCustomToken:failure", task.getException());
-                        Toast.makeText(LoginActivity.this, "Échec de l'authentification.",
-                                Toast.LENGTH_SHORT).show();
-                        updateUI(null);
-                    }
-                });
-    }
-
-    private void updateUI(FirebaseUser user) {
-        if (user != null) {
-            // Redirection vers HomeActivity ou Fragment
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+        // Navigate to Forget Password
+        tvForgotPassword.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, ForgetPasswordActivity.class);
             startActivity(intent);
-            finish();
-        }
+        });
+
+        backBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, SignupActivity.class);
+            startActivity(intent);
+        });
+
     }
 
-    @Override
-    protected void onStart() {
-        super.onStart();
-        FirebaseUser currentUser = mAuth.getCurrentUser();
-        if (currentUser != null) {
-            updateUI(currentUser);
+    private void loginUser() {
+        String emailOrUsername = etEmailOrUsername.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+
+        if (emailOrUsername.isEmpty()) {
+            etEmailOrUsername.setError("Veuillez entrer un email ou un nom d'utilisateur");
+            return;
         }
+
+        if (!Validator.isPasswordValid(password)) {
+            etPassword.setError("6 caractères minimum");
+            return;
+        }
+
+        authService.loginWithEmailOrUsername(this, emailOrUsername, password,
+                user -> {
+                    Toast.makeText(LoginActivity.this, "Connexion réussie", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                    intent.putExtra("openFragment", "FragmentHome"); // Indiquer qu'on veut ouvrir FragmentHome
+                    startActivity(intent);
+                    finish();
+                },
+                e -> Toast.makeText(LoginActivity.this, e.getMessage(), Toast.LENGTH_LONG).show()
+        );
     }
+
 }
+

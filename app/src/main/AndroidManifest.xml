@@ -16,13 +16,19 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.LocalEat">
+        <activity
+            android:name=".ui.VerifiedPasswordActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyDX_px5fX_Es1f0wCo198p_9AmOtacoQfM" />
 
         <activity
-            android:name=".ui.SignUpActivity"
+            android:name=".ui.ForgetPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.SignupActivity"
             android:exported="false" />
         <activity
             android:name=".ui.LoginActivity"
