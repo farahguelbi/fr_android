@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.iset.dsi.localeat"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.iset.dsi.localeat"

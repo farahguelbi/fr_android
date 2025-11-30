@@ -3,7 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
 
     <!-- MAP VIEW -->
     <com.google.android.gms.maps.MapView
@@ -11,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="350dp"/>
 
-    <!-- 🔍 SEARCH BAR (superposé au map) -->
+    <!-- SEARCH BAR (overlaid on map) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardSearch"
         android:layout_width="match_parent"
@@ -27,32 +28,39 @@
             android:layout_height="match_parent"
             android:hint="Search a restaurant, coffee, tea..."
             android:paddingLeft="20dp"
+            android:paddingRight="20dp"
             android:textColor="#000"
             android:textColorHint="#999"
-            android:background="@android:color/transparent"/>
+            android:textSize="15sp"
+            android:background="@android:color/transparent"
+            android:drawableLeft="@android:drawable/ic_menu_search"
+            android:drawablePadding="8dp"/>
     </androidx.cardview.widget.CardView>
 
-    <!-- LISTE DES RESTAURANTS -->
+    <!-- RESTAURANT LIST SECTION -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="360dp"
         android:orientation="vertical"
-        android:padding="15dp">
+        android:padding="15dp"
+        android:background="@android:color/white">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Nearby restaurant"
+            android:text="Nearby restaurants"
             android:textSize="18sp"
-            android:fontFamily="@font/inter_bold"
-            android:textColor="@color/green"/>
+            android:textStyle="bold"
+            android:textColor="#4CAF50"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvNearby"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"/>
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:paddingBottom="80dp"/>
     </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
